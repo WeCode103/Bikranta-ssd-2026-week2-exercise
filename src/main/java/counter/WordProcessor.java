@@ -3,15 +3,10 @@ package counter;
 /**
  * WordProcessor implementation of the {@link Counter} interface.
  *
- * <p>Provides the sentence-analysis operations declared by {@link Counter}.
- * The stored text is used as fallback input in Step 3 when a method receives
- * {@code null}.</p>
+ * <p>Provides sentence-analysis operations and keeps an encapsulated fallback
+ * sentence for calls that supply {@code null}.</p>
  */
 public class WordProcessor implements Counter {
-
-    // =========================================================================
-    // STEP 3: Encapsulated Fallback State
-    // =========================================================================
 
     /** Text used when an analysis method receives a null argument. */
     private String text = "";
@@ -22,7 +17,7 @@ public class WordProcessor implements Counter {
      * @return the stored fallback text
      */
     public String getText() {
-        return text;
+        return this.text;
     }
 
     /**
@@ -34,22 +29,23 @@ public class WordProcessor implements Counter {
         this.text = text;
     }
 
-    // =========================================================================
-    // STEP 2: Core Sentence Analysis Methods
-    // =========================================================================
-
     /**
      * Counts the words in the supplied sentence.
      *
      * <p>Words are separated by whitespace. An empty or whitespace-only
-     * sentence contains no words.</p>
+     * sentence contains no words. If the argument is {@code null}, the
+     * stored fallback text is used.</p>
      *
-     * @param sentence the sentence whose words are to be counted
+     * @param sentence the sentence whose words are to be counted, or
+     *                 {@code null} to use the stored fallback text
      * @return the number of words in the sentence
      */
     @Override
     public int countWords(String sentence) {
-        if (sentence.isBlank()) {
+        if (sentence == null) {
+            sentence = this.text;
+        }
+        if (sentence == null || sentence.isBlank()) {
             return 0;
         }
         return sentence.trim().split("\\s+").length;
@@ -57,17 +53,24 @@ public class WordProcessor implements Counter {
 
     /**
      * Counts alphabetic letters only, ignoring spaces, punctuation, and digits.
+     * If the argument is {@code null}, the stored fallback text is used.
      *
-     * @param sentence the sentence whose alphabetic letters are to be counted
+     * @param sentence the sentence whose alphabetic letters are to be counted,
+     *                 or {@code null} to use the stored fallback text
      * @return the number of alphabetic letters in the sentence
      */
     @Override
     public int countLetters(String sentence) {
-        int letters = 0;
+        if (sentence == null) {
+            sentence = this.text;
+        }
+        if (sentence == null) {
+            return 0;
+        }
 
+        int letters = 0;
         for (int i = 0; i < sentence.length(); i++) {
-            char character = sentence.charAt(i);
-            if (Character.isLetter(character)) {
+            if (Character.isLetter(sentence.charAt(i))) {
                 letters++;
             }
         }
@@ -77,13 +80,18 @@ public class WordProcessor implements Counter {
 
     /**
      * Returns the total character length of the sentence, including spaces
-     * and punctuation.
+     * and punctuation. If the argument is {@code null}, the stored fallback
+     * text is used.
      *
-     * @param sentence the sentence whose total length is to be calculated
+     * @param sentence the sentence whose total length is to be calculated,
+     *                 or {@code null} to use the stored fallback text
      * @return the total number of characters in the sentence
      */
     @Override
     public int getLength(String sentence) {
-        return sentence.length();
+        if (sentence == null) {
+            sentence = this.text;
+        }
+        return sentence == null ? 0 : sentence.length();
     }
 }
