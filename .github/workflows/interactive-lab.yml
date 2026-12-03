@@ -12,7 +12,8 @@ permissions:
 jobs:
   grade_and_advance:
     # Only run when a student creates and pushes to their own repository, not the root template
-    if: ${{ !github.event.repository.is_template }}
+    # Run the evaluator only on the student's main branch; template forks retain is_template=true.
+    if: ${{ github.ref == 'refs/heads/main' && github.repository != 'The-British-College-Nepal/ssd-2026-week2-exercise' }}
     name: "Evaluate Code & Advance Step"
     runs-on: ubuntu-latest
 
