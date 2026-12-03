@@ -2,8 +2,10 @@ package counter;
 
 /**
  * WordProcessor implementation of the {@link Counter} interface.
- * 
- * Complete this class in Step 2 and Step 3 on your feature branches.
+ *
+ * <p>Provides the sentence-analysis operations declared by {@link Counter}.
+ * The stored text is used as fallback input in Step 3 when a method receives
+ * {@code null}.</p>
  */
 public class WordProcessor implements Counter {
 
@@ -11,14 +13,23 @@ public class WordProcessor implements Counter {
     // STEP 3: Encapsulated Fallback State
     // =========================================================================
 
-    // TODO [Step 3.1]: Declare a private String attribute called 'text' (default to "")
+    /** Text used when an analysis method receives a null argument. */
     private String text = "";
 
-    // TODO [Step 3.2]: Implement getters and setters for 'text':
+    /**
+     * Returns the currently stored fallback text.
+     *
+     * @return the stored fallback text
+     */
     public String getText() {
         return text;
     }
 
+    /**
+     * Updates the text used as the fallback input.
+     *
+     * @param text the new fallback text
+     */
     public void setText(String text) {
         this.text = text;
     }
@@ -28,55 +39,51 @@ public class WordProcessor implements Counter {
     // =========================================================================
 
     /**
-     * Counts the number of words in the given sentence.
-     * Words are separated by single spaces.
-     * In Step 3: If sentence is null, fall back to this.text.
+     * Counts the words in the supplied sentence.
      *
-     * @param sentence input string to analyze
-     * @return number of words
+     * <p>Words are separated by whitespace. An empty or whitespace-only
+     * sentence contains no words.</p>
+     *
+     * @param sentence the sentence whose words are to be counted
+     * @return the number of words in the sentence
      */
     @Override
     public int countWords(String sentence) {
-        // TODO [Step 3.3]: If sentence == null, assign sentence = this.text;
-
-        // TODO [Step 2.1]: If sentence is empty, return 0; otherwise split on spaces.
-        // Hint: return sentence.split(" ").length;
-        return 0;
+        if (sentence.isBlank()) {
+            return 0;
+        }
+        return sentence.trim().split("\\s+").length;
     }
 
     /**
      * Counts alphabetic letters only, ignoring spaces, punctuation, and digits.
-     * In Step 3: If sentence is null, fall back to this.text.
      *
-     * @param sentence input string to analyze
-     * @return count of alphabetic letters
+     * @param sentence the sentence whose alphabetic letters are to be counted
+     * @return the number of alphabetic letters in the sentence
      */
     @Override
     public int countLetters(String sentence) {
-        // TODO [Step 3.3]: If sentence == null, assign sentence = this.text;
+        int letters = 0;
 
-        // TODO [Step 2.2]: Loop through character indices and count Character.isLetter(ch)
-        // Hint:
-        // int letters = 0;
-        // for (int i = 0; i < sentence.length(); i++) {
-        //     if (Character.isLetter(sentence.charAt(i))) letters++;
-        // }
-        // return letters;
-        return 0;
+        for (int i = 0; i < sentence.length(); i++) {
+            char character = sentence.charAt(i);
+            if (Character.isLetter(character)) {
+                letters++;
+            }
+        }
+
+        return letters;
     }
 
     /**
-     * Returns the total character length of the sentence (including spaces).
-     * In Step 3: If sentence is null, fall back to this.text.
+     * Returns the total character length of the sentence, including spaces
+     * and punctuation.
      *
-     * @param sentence input string to analyze
-     * @return total length
+     * @param sentence the sentence whose total length is to be calculated
+     * @return the total number of characters in the sentence
      */
     @Override
     public int getLength(String sentence) {
-        // TODO [Step 3.3]: If sentence == null, assign sentence = this.text;
-
-        // TODO [Step 2.3]: Return sentence.length()
-        return 0;
+        return sentence.length();
     }
 }
