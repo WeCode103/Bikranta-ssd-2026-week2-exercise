@@ -1,26 +1,37 @@
 package counter;
 
 /**
- * Step 1: Complete the Counter interface contract.
+ * Defines the operations available for analysing a sentence.
  *
- * An interface defines a set of operations that classes must provide.
- * Methods declared in an interface have no body and are implicitly public and abstract.
- *
- * Your tasks in Step 1:
- * 1. Declare the method to count words in a sentence:
- *    int countWords(String sentence);
- * 2. Declare the method to count letters in a sentence:
- *    int countLetters(String sentence);
- * 3. Declare the method to get total sentence length:
- *    int getLength(String sentence);
- * 4. Add informative Javadoc comments to each method describing its purpose.
+ * <p>Implementations of this interface provide the logic for counting words,
+ * counting alphabetic letters, and measuring the total character length
+ * of a sentence. The interface keeps the analysis contract separate from
+ * the implementation.</p>
  */
 public interface Counter {
 
-    // TODO [Step 1.1]: Declare int countWords(String sentence);
+    /**
+     * Counts the words in the supplied sentence.
+     *
+     * @param sentence the sentence whose words are to be counted
+     * @return the number of words in the sentence
+     */
+    int countWords(String sentence);
 
-    // TODO [Step 1.2]: Declare int countLetters(String sentence);
+    /**
+     * Counts the alphabetic letters in the supplied sentence.
+     *
+     * @param sentence the sentence whose letters are to be counted
+     * @return the number of alphabetic letters in the sentence
+     */
+    int countLetters(String sentence);
 
-    // TODO [Step 1.3]: Declare int getLength(String sentence);
-
+    /**
+     * Calculates the total character length of the supplied sentence,
+     * including spaces and punctuation.
+     *
+     * @param sentence the sentence whose total length is to be calculated
+     * @return the total number of characters in the sentence
+     */
+    int getLength(String sentence);
 }
